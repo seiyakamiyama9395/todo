@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>TODO App</h1>
+        </header>
+
+        <div class="add-todo-section">
+            <input type="text" id="todoInput" placeholder="新しいタスクを入力...">
+
+            <div class="todo-options">
+                <select id="prioritySelect">
+                    <option value="low">低</option>
+                    <option value="medium" selected>中</option>
+                    <option value="high">高</option>
+                </select>
+
+                <input type="date" id="dueDateInput">
+
+                <input type="text" id="categoryInput" placeholder="カテゴリ">
+
+                <input type="text" id="tagsInput" placeholder="タグ (カンマ区切り)">
+            </div>
+
+            <button id="addBtn">追加</button>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-group">
+                <label>表示:</label>
+                <button class="filter-btn active" data-filter="all">すべて</button>
+                <button class="filter-btn" data-filter="active">未完了</button>
+                <button class="filter-btn" data-filter="completed">完了</button>
+            </div>
+
+            <div class="filter-group">
+                <label>優先度:</label>
+                <button class="filter-btn active" data-priority="all">すべて</button>
+                <button class="filter-btn" data-priority="high">高</button>
+                <button class="filter-btn" data-priority="medium">中</button>
+                <button class="filter-btn" data-priority="low">低</button>
+            </div>
+
+            <div class="filter-group">
+                <label>カテゴリ:</label>
+                <select id="categoryFilter">
+                    <option value="all">すべて</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="stats">
+            <span>総タスク数: <strong id="totalCount">0</strong></span>
+            <span>未完了: <strong id="activeCount">0</strong></span>
+            <span>完了: <strong id="completedCount">0</strong></span>
+        </div>
+
+        <ul id="todoList"></ul>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
